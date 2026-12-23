@@ -1,0 +1,6 @@
+{
+  "name": "স্মার্ট হিসাব",
+  "description": "বাংলাদেশের এফ-কমার্স ও ক্ষুদ্র ব্যবসার অর্ডার, ১-ক্লিক ইনভয়েস, আয়-খরচ ও বাকি খাতা ম্যানেজার",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

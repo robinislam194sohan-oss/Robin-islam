@@ -1,0 +1,108 @@
+<resources>
+    <string name="app_name">স্মার্ট হিসাব</string>
+    <string name="app_subtitle">এফ-কমার্স ও ব্যবসা ম্যানেজার</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_dashboard">ড্যাশবোর্ড</string>
+    <string name="nav_orders">অর্ডার</string>
+    <string name="nav_finance">আয়-খরচ</string>
+    <string name="nav_dues">বাকি খাতা</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- Dashboard -->
+    <string name="stat_today_sales">আজকের বিক্রি</string>
+    <string name="stat_total_expense">মোট খরচ</string>
+    <string name="stat_net_profit">নিট লাভ</string>
+    <string name="stat_total_due">মোট বাকি</string>
+    <string name="quick_actions_title">দ্রুত কাজ</string>
+    <string name="action_new_order">নতুন অর্ডার</string>
+    <string name="action_add_expense">খরচ যোগ করুন</string>
+    <string name="action_due_list">বাকি তালিকা</string>
+    <string name="chart_title_7days">গত ৭ দিনের বিক্রি বনাম খরচ</string>
+    <string name="chart_legend_sales">বিক্রি</string>
+    <string name="chart_legend_expense">খরচ</string>
+    <string name="recent_orders_title">সাম্প্রতিক অর্ডার</string>
+    <string name="see_all">সব দেখুন</string>
+
+    <!-- Orders -->
+    <string name="orders_title">অর্ডার ও ১-ক্লিক ইনভয়েস</string>
+    <string name="search_orders_hint">নাম, ফোন বা ইনভয়েস নং খুঁজুন…</string>
+    <string name="status_all">সব</string>
+    <string name="status_pending">পেন্ডিং</string>
+    <string name="status_packing">প্যাকিং</string>
+    <string name="status_courier">কুরিয়ারে</string>
+    <string name="status_delivered">ডেলিভারড</string>
+    <string name="status_cancelled">ক্যান্সেল</string>
+    <string name="btn_invoice">ইনভয়েস</string>
+    <string name="btn_print_pdf">প্রিন্ট / PDF সেভ</string>
+    <string name="btn_copy_whatsapp">WhatsApp / মেসেঞ্জারে কপি</string>
+    <string name="empty_orders">কোনো অর্ডার পাওয়া যায়নি</string>
+    <string name="empty_orders_hint">নতুন অর্ডার যোগ করতে উপরের বাটনে ট্যাপ করুন</string>
+
+    <!-- Add Order Form -->
+    <string name="new_order_title">নতুন অর্ডার যোগ করুন</string>
+    <string name="label_customer_name">কাস্টমারের নাম</string>
+    <string name="label_phone">মোবাইল নম্বর</string>
+    <string name="label_address">ডেলিভারি ঠিকানা</string>
+    <string name="label_order_source">অর্ডারের উৎস</string>
+    <string name="label_products">পণ্যের তালিকা</string>
+    <string name="btn_add_product">আরও পণ্য যোগ</string>
+    <string name="label_product_name">পণ্যের নাম</string>
+    <string name="label_qty">পরিমাণ</string>
+    <string name="label_unit_price">দর (৳)</string>
+    <string name="label_delivery_charge">ডেলিভারি চার্জ</string>
+    <string name="label_discount">ডিসকাউন্ট (৳)</string>
+    <string name="label_payment_method">পেমেন্ট মাধ্যম</string>
+    <string name="label_advance_paid">অ্যাডভান্স জমা (৳)</string>
+    <string name="label_subtotal">সাবটোটাল</string>
+    <string name="label_grand_total">সর্বমোট বিল</string>
+    <string name="label_due_amount">বাকি পরিমাণ</string>
+    <string name="btn_save_order">অর্ডার সেভ করুন</string>
+
+    <!-- Finance -->
+    <string name="finance_title">আয় ও খরচ</string>
+    <string name="filter_today">আজ</string>
+    <string name="filter_week">এই সপ্তাহ</string>
+    <string name="filter_month">এই মাস</string>
+    <string name="filter_all">সব</string>
+    <string name="total_income">মোট আয়</string>
+    <string name="expense_list_title">খরচের তালিকা</string>
+    <string name="income_list_title">আয়ের বিবরণ</string>
+    <string name="label_expense_category">খরচের খাত</string>
+    <string name="label_amount">টাকার পরিমাণ (৳)</string>
+    <string name="label_note">সংক্ষিপ্ত নোট</string>
+    <string name="btn_save_expense">খরচ সেভ করুন</string>
+    <string name="empty_expenses">এই সময়ে কোনো খরচ নেই</string>
+
+    <!-- Dues / Baki -->
+    <string name="dues_title">বাকি খাতা</string>
+    <string name="btn_add_manual_due">নতুন বাকি যোগ</string>
+    <string name="btn_collect_payment">টাকা জমা নিন</string>
+    <string name="btn_whatsapp_reminder">WhatsApp রিমাইন্ডার</string>
+    <string name="empty_dues">কোনো বাকি টাকা নেই!</string>
+    <string name="empty_dues_hint">সব কাস্টমারের হিসাব পরিশোধিত রয়েছে</string>
+
+    <!-- Settings -->
+    <string name="settings_title">সেটিংস ও ব্যাকআপ</string>
+    <string name="shop_info_section">দোকানের তথ্য (ইনভয়েসে প্রদর্শিত হবে)</string>
+    <string name="label_shop_name">দোকানের নাম</string>
+    <string name="label_shop_slogan">দোকানের স্লোগান</string>
+    <string name="label_shop_phone">দোকানের মোবাইল নম্বর</string>
+    <string name="label_shop_address">দোকানের ঠিকানা</string>
+    <string name="btn_upload_logo">দোকানের লোগো আপলোড</string>
+    <string name="btn_save_settings">সেটিংস সেভ করুন</string>
+    <string name="backup_section">ডেটা ব্যাকআপ ও রিস্টোর</string>
+    <string name="btn_export_json">JSON ব্যাকআপ ডাউনলোড</string>
+    <string name="btn_import_json">ব্যাকআপ থেকে রিস্টোর</string>
+    <string name="btn_clear_demo">ডেমো ডেটা রিসেট/মুছুন</string>
+    <string name="btn_load_demo">ডেমো ডেটা ফিরিয়ে আনুন</string>
+
+    <!-- Common -->
+    <string name="btn_cancel">বাতিল</string>
+    <string name="btn_confirm">নিশ্চিত করুন</string>
+    <string name="btn_close">বন্ধ করুন</string>
+    <string name="cd_shop_logo">দোকানের লোগো</string>
+    <string name="cd_invoice_preview">ইনভয়েস প্রিভিউ</string>
+    <string name="cd_delete">মুছে ফেলুন</string>
+    <string name="cd_back">ফিরে যান</string>
+</resources>
