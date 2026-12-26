@@ -1,0 +1,67 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Build Web App
+        run: |
+          if [ -f package.json ]; then
+            npm install --legacy-peer-deps
+            if grep -q '"build"' package.json; then
+              npm run build
+            fi
+          else
+            npm init -y
+          fi
+          if [ ! -d "dist" ] && [ ! -d "build" ]; then
+            mkdir -p dist
+            find . -maxdepth 1 ! -name '.' ! -name '.git' ! -name '.github' ! -name 'dist' ! -name 'node_modules' ! -name 'package.json' ! -name 'package-lock.json' -exec cp -r {} dist/ \;
+          fi
+
+      - name: Setup Capacitor and Android
+        run: |
+          WEB_DIR="dist"
+          if [ -d "build" ] && [ ! -d "dist" ]; then
+            WEB_DIR="build"
+          fi
+          npm install --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
+            npx cap init "RobinApp" "com.robinislam.app" --web-dir="$WEB_DIR"
+          fi
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-App-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
