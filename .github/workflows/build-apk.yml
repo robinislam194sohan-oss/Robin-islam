@@ -24,8 +24,35 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Build Web App
+      - name: Prepare Project and Build Web App
         run: |
+          ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            echo "Found zip file: $ZIP_FILE"
+            mkdir -p app_source
+            unzip -o "$ZIP_FILE" -d app_source
+          fi
+
+          APP_DIR=""
+          PKG_PATH=$(find . -maxdepth 4 -name "package.json" -not -path "*/node_modules/*" -not -path "*/__MACOSX/*" | head -n 1)
+          if [ -n "$PKG_PATH" ]; then
+            APP_DIR=$(dirname "$PKG_PATH")
+          else
+            IDX_PATH=$(find . -maxdepth 4 -name "index.html" -not -path "*/node_modules/*" -not -path "*/__MACOSX/*" | head -n 1)
+            if [ -n "$IDX_PATH" ]; then
+              APP_DIR=$(dirname "$IDX_PATH")
+            fi
+          fi
+
+          if [ -z "$APP_DIR" ]; then
+            echo "ERROR: No package.json or index.html found! Please upload your app ZIP file first."
+            exit 1
+          fi
+
+          echo "Using app directory: $APP_DIR"
+          echo "APP_DIR=$APP_DIR" >> $GITHUB_ENV
+
+          cd "$APP_DIR"
           if [ -f package.json ]; then
             npm install --legacy-peer-deps
             if grep -q '"build"' package.json; then
@@ -34,17 +61,26 @@ jobs:
           else
             npm init -y
           fi
+
           if [ ! -d "dist" ] && [ ! -d "build" ]; then
             mkdir -p dist
-            find . -maxdepth 1 ! -name '.' ! -name '.git' ! -name '.github' ! -name 'dist' ! -name 'node_modules' ! -name 'package.json' ! -name 'package-lock.json' -exec cp -r {} dist/ \;
+            find . -maxdepth 1 ! -name '.' ! -name '.git' ! -name '.github' ! -name 'dist' ! -name 'node_modules' ! -name 'package.json' ! -name 'package-lock.json' ! -name '*.zip' -exec cp -r {} dist/ \;
           fi
 
       - name: Setup Capacitor and Android
         run: |
+          cd "$APP_DIR"
           WEB_DIR="dist"
           if [ -d "build" ] && [ ! -d "dist" ]; then
             WEB_DIR="build"
           fi
+
+          if [ ! -f "$WEB_DIR/index.html" ]; then
+            echo "ERROR: $WEB_DIR/index.html not found!"
+            ls -la "$WEB_DIR"
+            exit 1
+          fi
+
           npm install --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
             npx cap init "RobinApp" "com.robinislam.app" --web-dir="$WEB_DIR"
@@ -56,12 +92,13 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          cd android
+          cd "$APP_DIR/android"
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app-debug.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Android-App-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: app-debug.apk
